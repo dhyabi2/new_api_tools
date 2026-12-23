@@ -204,6 +204,12 @@ const DogeIcon = ({ className }: IconProps) => (
   </Coin>
 )
 
+const XnoIcon = ({ className }: IconProps) => (
+  <Coin bg="#209CE9" className={className}>
+    <Glyph size={13} y={16.6}>Ӿ</Glyph>
+  </Coin>
+)
+
 const GenericCoinIcon = ({ className }: IconProps) => (
   <Coin bg="#A16207" className={className}>
     <circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" strokeWidth="1.5" />
@@ -384,6 +390,13 @@ const ASSETS: Record<string, AssetMeta> = {
     color: '#C2A633',
     chip: 'border-[#C2A633]/30 bg-[#C2A633]/[0.1] text-[#8a7417] dark:text-[#dcc66a]',
   },
+  xno: {
+    symbol: 'XNO',
+    name: 'Nano',
+    Icon: XnoIcon,
+    color: '#209CE9',
+    chip: 'border-[#209CE9]/30 bg-[#209CE9]/[0.08] text-[#1679b5] dark:text-[#7cc7f2]',
+  },
 }
 
 const ASSET_ALIASES: Record<string, string> = {
@@ -395,6 +408,7 @@ const ASSET_ALIASES: Record<string, string> = {
   dogecoin: 'doge',
   toncoin: 'ton',
   solana: 'sol',
+  nano: 'xno',
 }
 
 export interface NetworkMeta {
@@ -417,6 +431,7 @@ const NETWORKS: Record<string, Omit<NetworkMeta, 'id'>> = {
   avalanche: { label: 'Avalanche', color: '#E84142', chip: 'bg-[#E84142]/10 text-[#c12e2f] dark:text-[#f28a8b]' },
   bitcoin: { label: 'Bitcoin', color: '#F7931A', chip: 'bg-[#F7931A]/12 text-[#b86a06] dark:text-[#fbb35f]' },
   lightning: { label: 'Lightning', color: '#792EE5', chip: 'bg-[#792EE5]/12 text-[#6122c0] dark:text-[#b78cf2]' },
+  nano: { label: 'Nano', color: '#209CE9', chip: 'bg-[#209CE9]/12 text-[#1679b5] dark:text-[#7cc7f2]' },
 }
 
 const NETWORK_ALIASES: Record<string, string> = {
@@ -444,6 +459,7 @@ const NETWORK_ALIASES: Record<string, string> = {
   'avax-c': 'avalanche',
   btc: 'bitcoin',
   ln: 'lightning',
+  xno: 'nano',
 }
 
 function resolveNetwork(raw: string): NetworkMeta {
